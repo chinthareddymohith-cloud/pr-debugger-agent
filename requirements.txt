@@ -1,0 +1,11 @@
+fastapi>=0.115.6
+uvicorn>=0.34.0
+pydantic-settings>=2.7.1
+docker>=7.1.0
+redis>=5.2.1
+rq>=2.1.0
+google-genai>=3.6.1
+tree-sitter>=0.24.0
+tree-sitter-python>=0.23.6
+PyGithub>=2.5.0
+httpx>=0.28.1

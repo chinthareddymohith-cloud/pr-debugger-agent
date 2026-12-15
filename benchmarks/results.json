@@ -1,0 +1,57 @@
+{
+  "total_cases": 6,
+  "first_pass_fix_rate_pct": 33.3,
+  "three_retry_fix_rate_pct": 33.3,
+  "avg_resolution_latency_s": 14.56,
+  "avg_attempts_used": 2.33,
+  "cases": [
+    {
+      "case_id": "off_by_one_slice",
+      "fixed": false,
+      "first_pass_fixed": false,
+      "attempts_used": 3,
+      "latency_seconds": 18.28,
+      "root_cause": "The function get_last_n incorrectly slices the list using lst[-n+1:] instead of lst[-n:], causing it to return n-1 elements instead of n elements."
+    },
+    {
+      "case_id": "zero_division_guard",
+      "fixed": true,
+      "first_pass_fixed": true,
+      "attempts_used": 1,
+      "latency_seconds": 4.96,
+      "root_cause": "The safe_average function does not handle empty lists, resulting in a ZeroDivisionError when len(nums) is zero."
+    },
+    {
+      "case_id": "mutable_default_arg",
+      "fixed": false,
+      "first_pass_fixed": false,
+      "attempts_used": 3,
+      "latency_seconds": 20.52,
+      "root_cause": "The default argument mutable list or shared state causes subsequent calls to mutate the list from previous calls when no tags argument is explicitly passed."
+    },
+    {
+      "case_id": "palindrome_case_bug",
+      "fixed": false,
+      "first_pass_fixed": false,
+      "attempts_used": 3,
+      "latency_seconds": 12.8,
+      "root_cause": "The is_palindrome function performs a case-sensitive check and does not ignore spaces and punctuation, causing it to fail on inputs like 'RaceCar'."
+    },
+    {
+      "case_id": "discount_boundary_bug",
+      "fixed": false,
+      "first_pass_fixed": false,
+      "attempts_used": 3,
+      "latency_seconds": 20.63,
+      "root_cause": "The function apply_bulk_discount uses strict inequality (quantity > 10) instead of inclusive inequality (quantity >= 10), failing when the quantity is exactly 10."
+    },
+    {
+      "case_id": "missing_dict_key_error",
+      "fixed": true,
+      "first_pass_fixed": true,
+      "attempts_used": 1,
+      "latency_seconds": 10.19,
+      "root_cause": "The extract_timeout function raises a KeyError when the 'network' key or 'timeout' key is missing from the dictionary. It should safely use dictionary .get() methods or default values to return 30 when the configuration is empty."
+    }
+  ]
+}
